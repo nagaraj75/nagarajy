@@ -33,10 +33,52 @@
 </header>
 <main id="main">
 <section class="hero">
+<div class="hero-top">
+<div class="hero-main">
 <div class="eyebrow">Hands-on AI builder</div>
 <h1>Building trustworthy AI, from data to evaluation to audit.</h1>
 <p>30+ self-built Gen AI apps and agents, made to apply what I learn and to optimise how I work. Alongside 23+ years leading delivery in BFSI.</p>
 <div class="actions"><a class="btn btn-primary" href="#areas">Explore the builds</a><a class="btn btn-ghost" href="/assets/Nagaraj_Yekkala_Profile.pdf" download>Download profile (PDF)</a></div>
+</div>
+<aside class="ach-book" id="ach-book" aria-label="Key achievements">
+<button class="ach-toggle" type="button" id="ach-toggle" aria-expanded="false" aria-controls="ach-panel">
+<span class="ach-kicker">Track record</span>
+<span class="ach-title-row">
+<span class="ach-title">Achievements</span>
+<svg class="ach-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</span>
+<span class="ach-meta"><span class="ach-dot" aria-hidden="true"></span><span id="ach-hint">6 highlights · Hover or click to open</span></span>
+</button>
+<div class="ach-panel" id="ach-panel">
+<div class="ach-panel-inner">
+<div class="ach-viewport" tabindex="0" aria-label="Scrolling list of key achievements">
+<div class="ach-track">
+<ul class="ach-list">
+<li class="ach-item"><span class="ach-badge">Digital Delivery</span><span class="ach-text">Delivered the Digital Domain Programs with optimum resource utilisation.</span></li>
+<li class="ach-item"><span class="ach-badge">20%+ Cost Saving</span><span class="ach-text">Diligently handled $ multimillion testing projects with a cost saving of more than 20%.</span></li>
+<li class="ach-item"><span class="ach-badge">6+ Consecutive Months</span><span class="ach-text">Received &lsquo;Best Scrum Team&rsquo; out of all Philips Agile Projects/Programs for more than 6 consecutive months.</span></li>
+<li class="ach-item"><span class="ach-badge">Testing CoE</span><span class="ach-text">Instrumental in successful set-up of Testing Vertical and Test Centre of Excellence (CoE).</span></li>
+<li class="ach-item"><span class="ach-badge">&pound;90B+ AUM</span><span class="ach-text">Contributed to one of the UK&rsquo;s largest wealth-management data migrations (&pound;90B+ AUM).</span></li>
+<li class="ach-item"><span class="ach-badge">60+ Automation Testers</span><span class="ach-text">Scaled teams to 60+ automation testers for an investment banking organisation.</span></li>
+</ul>
+<ul class="ach-list" aria-hidden="true">
+<li class="ach-item"><span class="ach-badge">Digital Delivery</span><span class="ach-text">Delivered the Digital Domain Programs with optimum resource utilisation.</span></li>
+<li class="ach-item"><span class="ach-badge">20%+ Cost Saving</span><span class="ach-text">Diligently handled $ multimillion testing projects with a cost saving of more than 20%.</span></li>
+<li class="ach-item"><span class="ach-badge">6+ Consecutive Months</span><span class="ach-text">Received &lsquo;Best Scrum Team&rsquo; out of all Philips Agile Projects/Programs for more than 6 consecutive months.</span></li>
+<li class="ach-item"><span class="ach-badge">Testing CoE</span><span class="ach-text">Instrumental in successful set-up of Testing Vertical and Test Centre of Excellence (CoE).</span></li>
+<li class="ach-item"><span class="ach-badge">&pound;90B+ AUM</span><span class="ach-text">Contributed to one of the UK&rsquo;s largest wealth-management data migrations (&pound;90B+ AUM).</span></li>
+<li class="ach-item"><span class="ach-badge">60+ Automation Testers</span><span class="ach-text">Scaled teams to 60+ automation testers for an investment banking organisation.</span></li>
+</ul>
+</div>
+</div>
+<div class="ach-foot">
+<span>Hover item to pause</span>
+<button class="ach-pause" type="button" id="ach-pause" aria-pressed="false">Pause</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
 <div class="stats">
 <div class="stat"><b>30+</b><span>Apps and agents built</span></div>
 <div class="stat"><b>4</b><span>Build categories</span></div>
@@ -80,5 +122,45 @@
 <a class="btn btn-ghost" href="https://www.linkedin.com/in/nagaraj-yekkala-6150489" rel="noopener">LinkedIn</a>
 </div>
 </footer>
+<script>
+(function(){
+  var book=document.getElementById('ach-book');
+  var toggle=document.getElementById('ach-toggle');
+  var hint=document.getElementById('ach-hint');
+  var pauseBtn=document.getElementById('ach-pause');
+  if(!book||!toggle||!pauseBtn)return;
+  var pinned=false;
+  var canHover=window.matchMedia&&window.matchMedia('(hover: hover)').matches;
+  function setOpen(open){
+    book.classList.toggle('is-open',open);
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    if(hint)hint.textContent=open?'6 highlights · Click to close':'6 highlights · Hover or click to open';
+  }
+  toggle.addEventListener('click',function(){
+    pinned=!pinned;
+    setOpen(pinned);
+  });
+  if(canHover){
+    book.addEventListener('mouseenter',function(){
+      if(!pinned)setOpen(true);
+    });
+    book.addEventListener('mouseleave',function(){
+      if(!pinned)setOpen(false);
+    });
+  }
+  book.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&book.classList.contains('is-open')){
+      pinned=false;
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  pauseBtn.addEventListener('click',function(){
+    var paused=book.classList.toggle('is-paused');
+    pauseBtn.setAttribute('aria-pressed',paused?'true':'false');
+    pauseBtn.textContent=paused?'Resume':'Pause';
+  });
+})();
+</script>
 </body>
 </html>
