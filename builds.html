@@ -176,6 +176,107 @@
       }
     });
   });
+  // Desktop hover screenshot preview popover (lazy-loaded on hover)
+  var canHover=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(canHover){
+    var previews={
+      'https://ai-interviewer-psi-eight.vercel.app/':'/assets/interviewer.jpg',
+      'https://valuepilot-nine.vercel.app/':'/assets/valuepilot.jpg',
+      'https://pyaievalx.vercel.app/':'/assets/previews/pyevaluator.jpg',
+      'https://agentforge-murex.vercel.app/':'/assets/previews/agentforge.jpg',
+      'https://profilexai.vercel.app':'/assets/previews/profilex-ai.jpg',
+      'https://autoevalai.vercel.app':'/assets/previews/autoevolve-ai.jpg',
+      'https://mockmind.lovable.app':'/assets/previews/mockmind.jpg',
+      'https://veyraxis.vercel.app/':'/assets/previews/veyraxis.jpg',
+      'https://taskflow-one-eosin.vercel.app/':'/assets/previews/codeguard-ai.jpg',
+      'https://sandboxgaurdai.vercel.app':'/assets/previews/sandboxguard-ai.jpg',
+      'https://teamnexusai.vercel.app/':'/assets/previews/teamnexus-ai.jpg',
+      'https://nexora-ai-two-blue.vercel.app/demo':'/assets/previews/nexora-ai.jpg',
+      'https://vytraxai.vercel.app':'/assets/previews/vytraxai.jpg',
+      'https://mnemoraai.vercel.app/':'/assets/previews/mnemora-ai.jpg',
+      'https://twinforgeai.vercel.app/':'/assets/previews/twinforge-ai.jpg',
+      'https://incidentaai.vercel.app/':'/assets/previews/incidenta-ai.jpg',
+      'https://axiomguard-ai.vercel.app/#flow':'/assets/previews/axiomguard-ai.jpg',
+      'https://localex-ai.vercel.app':'/assets/previews/localex-ai.jpg',
+      'https://codetraceiq.vercel.app/':'/assets/previews/codetrace-iq.jpg',
+      'https://nexus-exit-ai.vercel.app/':'/assets/previews/nexus-exit.jpg',
+      'https://quantum-computing-phi.vercel.app/':'/assets/previews/quantumx.jpg',
+      'https://voidbrains-home.vercel.app/':'/assets/previews/voidbrains-course-hub.jpg',
+      'https://lang-chain-lang-graph.vercel.app/':'/assets/previews/chaingraph-developer-school.jpg',
+      'https://ai-engineering-rho.vercel.app/':'/assets/previews/ai-learning-os-ai-engineering.jpg',
+      'https://genaitraining.vercel.app/':'/assets/previews/knovi-genai-training.jpg',
+      'https://python-ai-ml-engineering.vercel.app/':'/assets/previews/ai-ml-learning-hub.jpg',
+      'https://ai-self-learning-eight.vercel.app/':'/assets/previews/ai-learning-os-self-learning.jpg',
+      'https://quantum-annealing.vercel.app/':'/assets/previews/quantalearn.jpg',
+      'https://dynamicprog.vercel.app/':'/assets/previews/dynamic-programming-mastery.jpg',
+      'https://cyber-security-training-ebon.vercel.app/':'/assets/previews/cyber-security-training.jpg',
+      'https://qml-qai-trainer.vercel.app/':'/assets/previews/cognitionx.jpg',
+      'https://genaiadaptivelearning.vercel.app/':'/assets/previews/knovi-genai-adaptive-learning.jpg',
+      'https://ask-away-sable.vercel.app/':'/assets/previews/askaway.jpg'
+    };
+    var pop=document.createElement('div');
+    pop.className='preview-pop';
+    pop.setAttribute('aria-hidden','true');
+    pop.innerHTML='<div class="preview-bar"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-url"></span></div><div class="preview-frame"><img alt=""></div>';
+    document.body.appendChild(pop);
+    var pUrl=pop.querySelector('.preview-url');
+    var pImg=pop.querySelector('img');
+    var timer=null,activeCard=null;
+    pImg.addEventListener('load',function(){pImg.classList.add('is-loaded')});
+    function positionPop(card){
+      var r=card.getBoundingClientRect();
+      var pw=360,ph=240,gap=14,vw=window.innerWidth,vh=window.innerHeight;
+      var left=r.left+(r.width-pw)/2;
+      if(left<12)left=12;
+      if(left+pw>vw-12)left=vw-pw-12;
+      var top=r.top-ph-gap;
+      if(top<12)top=r.bottom+gap;
+      if(top+ph>vh-12)top=Math.max(12,vh-ph-12);
+      pop.style.left=Math.round(left)+'px';
+      pop.style.top=Math.round(top)+'px';
+    }
+    function hidePop(){
+      clearTimeout(timer);
+      activeCard=null;
+      pop.classList.remove('is-show');
+    }
+    document.querySelectorAll('.build').forEach(function(card){
+      var src=previews[card.getAttribute('href')];
+      if(!src)return;
+      card.addEventListener('mouseenter',function(){
+        clearTimeout(timer);
+        activeCard=card;
+        timer=setTimeout(function(){
+          if(activeCard!==card)return;
+          pUrl.textContent=card.getAttribute('href').replace(/^https?:\/\//,'').replace(/\/$/,'');
+          if(pImg.getAttribute('src')!==src){
+            pImg.classList.remove('is-loaded');
+            pImg.setAttribute('src',src);
+          }else{
+            pImg.classList.add('is-loaded');
+          }
+          positionPop(card);
+          pop.classList.add('is-show');
+        },180);
+      });
+      card.addEventListener('mouseleave',hidePop);
+      card.addEventListener('focus',function(){
+        if(card.matches&&card.matches(':focus-visible')){
+          pUrl.textContent=card.getAttribute('href').replace(/^https?:\/\//,'').replace(/\/$/,'');
+          if(pImg.getAttribute('src')!==src){
+            pImg.classList.remove('is-loaded');
+            pImg.setAttribute('src',src);
+          }else{
+            pImg.classList.add('is-loaded');
+          }
+          positionPop(card);
+          pop.classList.add('is-show');
+        }
+      });
+      card.addEventListener('blur',hidePop);
+    });
+    window.addEventListener('scroll',hidePop,{passive:true});
+  }
 })();
 </script>
 <footer class="foot" id="contact">
