@@ -142,3 +142,8 @@ img{max-width:100%;height:auto}
 .build .u{margin-top:auto;font-size:13px;font-weight:600;color:var(--teal-ink);overflow-wrap:anywhere}
 .cat[hidden]{display:none}
 .spacer{height:56px}
+
+/* 404 page */
+.not-found-page{min-height:100vh;display:flex;flex-direction:column}
+.not-found{flex:1;display:flex;flex-direction:column;background:var(--navy)}
+.not-found .page-hero{flex:1;justify-content:center;border-bottom:0}
