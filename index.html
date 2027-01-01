@@ -38,7 +38,7 @@
 <section class="hero">
 <div class="hero-top">
 <div class="hero-main">
-<div class="eyebrow">Hands-on AI builder</div>
+<div class="eyebrow">Leader by Day &middot; Builder by Proof</div>
 <h1>Building trustworthy AI, from data to evaluation to audit.</h1>
 <p>30+ self-built Gen AI apps and agents, made to apply what I learn and to optimise how I work. Alongside 23+ years leading delivery in BFSI.</p>
 <div class="actions"><a class="btn btn-primary" href="#areas">Explore the builds</a><a class="btn btn-ghost" href="/assets/Nagaraj_Yekkala_Profile.pdf" download>Download profile (PDF)</a></div>
@@ -122,6 +122,7 @@
 <div><h2>Let's talk about senior Gen AI delivery roles.</h2><p>Bangalore, India &nbsp;|&nbsp; Gen AI Delivery &amp; Program Leader, BFSI</p></div>
 <div class="actions">
 <a class="btn btn-primary" href="mailto:nagarajy@yahoo.com">Email me</a>
+<button class="btn btn-ghost btn-copy" type="button" data-copy-email="nagarajy@yahoo.com">Copy email</button>
 <a class="btn btn-ghost" href="https://www.linkedin.com/in/nagaraj-yekkala-6150489" rel="noopener">LinkedIn</a>
 </div>
 </footer>
@@ -160,6 +161,48 @@
     var paused=book.classList.toggle('is-paused');
     pauseBtn.setAttribute('aria-pressed',paused?'true':'false');
     pauseBtn.textContent=paused?'Resume':'Pause';
+  });
+})();
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Hero stat count-up
+  if(!reduce){
+    document.querySelectorAll('.stat b').forEach(function(el){
+      var raw=el.textContent.trim();
+      var m=raw.match(/^(\d+)(.*)$/);
+      if(!m)return;
+      var target=parseInt(m[1],10),suffix=m[2],dur=800,start=performance.now();
+      function step(now){
+        var p=Math.min(1,(now-start)/dur);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*eased)+suffix;
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  // Scroll-triggered fade-up reveal
+  var targets=document.querySelectorAll('.area,.feat,.why');
+  if(!reduce&&'IntersectionObserver'in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}
+      });
+    },{threshold:0.12});
+    targets.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  }
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var email=btn.getAttribute('data-copy-email');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){
+          btn.textContent='Copied!';
+          btn.classList.add('is-copied');
+          setTimeout(function(){btn.textContent='Copy email';btn.classList.remove('is-copied');},1800);
+        });
+      }
+    });
   });
 })();
 </script>

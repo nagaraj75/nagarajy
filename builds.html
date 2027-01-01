@@ -36,12 +36,15 @@
 </header>
 <main id="main">
 <section class="page-hero"><div class="eyebrow">All builds</div><h1>Every app and agent, by area.</h1><p>36 builds. Each card opens the live app. Self-built to apply new learning and to optimise my own work.</p><div class="actions"><a class="btn btn-ghost" href="/assets/Nagaraj_Yekkala_Profile.pdf" download>Download profile (PDF)</a></div></section>
+<div class="filters-bar">
 <div class="filters" role="group" aria-label="Filter by area">
 <button type="button" data-f="all" aria-pressed="true">All (36)</button>
 <button type="button" data-f="evaluating" aria-pressed="false">Evaluating Agents (6)</button>
 <button type="button" data-f="auditing" aria-pressed="false">Auditing Agents (14)</button>
 <button type="button" data-f="data" aria-pressed="false">Data Engineering Pipelines (1)</button>
 <button type="button" data-f="education" aria-pressed="false">Education &amp; Learnings (15)</button>
+</div>
+<input class="build-search" id="build-search" type="search" placeholder="Search builds (e.g. RAG, audit, quantum)..." aria-label="Search builds">
 </div>
 <section class="cat" id="evaluating" data-cat="evaluating"><h2>Evaluating Agents<small>6 builds</small></h2><div class="grid grid-3">
 <a class="card build" href="https://ai-interviewer-psi-eight.vercel.app/" rel="noopener"><span class="n">GenAI Interviewer</span><span class="d">Candidate evaluation engine with a 6-step flow and role presets for 10 roles.</span><span class="u">ai-interviewer-psi-eight.vercel.app ↗</span></a>
@@ -87,25 +90,60 @@
 <a class="card build" href="https://genaiadaptivelearning.vercel.app/" rel="noopener"><span class="n">Knovi: GenAI Adaptive Learning</span><span class="d">Adaptive learning course platform for Gen AI.</span><span class="u">genaiadaptivelearning.vercel.app ↗</span></a>
 <a class="card build" href="https://ask-away-sable.vercel.app/" rel="noopener"><span class="n">AskAway</span><span class="d">Learn and build Generative AI: an interactive lab and a curriculum on production AI systems, covering LangGraph, RAG, vector databases, multi-agent systems and AgentOps.</span><span class="u">ask-away-sable.vercel.app ↗</span></a>
 </div></section>
+<div class="no-results" id="no-results" hidden>No builds match your search. Try a different keyword or clear the search box.</div>
 <div class="spacer"></div>
 </main>
 <script>
 (function(){
-  var btns=document.querySelectorAll('.filters button'),cats=document.querySelectorAll('.cat');
+  var btns=document.querySelectorAll('.filters button'),cats=document.querySelectorAll('.cat'),search=document.getElementById('build-search'),empty=document.getElementById('no-results');
+  var activeFilter='all';
+  function update(){
+    var q=(search?search.value:'').trim().toLowerCase();
+    var totalShown=0;
+    cats.forEach(function(c){
+      var catMatch=activeFilter==='all'||c.dataset.cat===activeFilter;
+      var catShown=0;
+      c.querySelectorAll('.build').forEach(function(card){
+        var text=card.textContent.toLowerCase();
+        var show=catMatch&&(!q||text.indexOf(q)!==-1);
+        card.hidden=!show;
+        if(show)catShown++;
+      });
+      c.hidden=catShown===0;
+      totalShown+=catShown;
+    });
+    if(empty)empty.hidden=totalShown>0;
+  }
   function apply(f){
+    activeFilter=f;
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});
-    cats.forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)});
+    update();
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.f);history.replaceState(null,'',b.dataset.f==='all'?'/builds':'/builds#'+b.dataset.f)})});
+  if(search)search.addEventListener('input',update);
   function fromHash(){var h=location.hash.replace('#','');if(h&&document.querySelector('.cat[data-cat="'+h+'"]'))apply(h);else if(!h)apply('all');}
   window.addEventListener('hashchange',fromHash);
   fromHash();
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var email=btn.getAttribute('data-copy-email');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){
+          btn.textContent='Copied!';
+          btn.classList.add('is-copied');
+          setTimeout(function(){btn.textContent='Copy email';btn.classList.remove('is-copied');},1800);
+        });
+      }
+    });
+  });
 })();
 </script>
 <footer class="foot" id="contact">
 <div><h2>Let's talk about senior Gen AI delivery roles.</h2><p>Bangalore, India &nbsp;|&nbsp; Gen AI Delivery &amp; Program Leader, BFSI</p></div>
 <div class="actions">
 <a class="btn btn-primary" href="mailto:nagarajy@yahoo.com">Email me</a>
+<button class="btn btn-ghost btn-copy" type="button" data-copy-email="nagarajy@yahoo.com">Copy email</button>
 <a class="btn btn-ghost" href="https://www.linkedin.com/in/nagaraj-yekkala-6150489" rel="noopener">LinkedIn</a>
 </div>
 </footer>

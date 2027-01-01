@@ -39,8 +39,23 @@
 <div><h2>Let's talk about senior Gen AI delivery roles.</h2><p>Bangalore, India &nbsp;|&nbsp; Gen AI Delivery &amp; Program Leader, BFSI</p></div>
 <div class="actions">
 <a class="btn btn-primary" href="mailto:nagarajy@yahoo.com">Email me</a>
+<button class="btn btn-ghost btn-copy" type="button" data-copy-email="nagarajy@yahoo.com">Copy email</button>
 <a class="btn btn-ghost" href="https://www.linkedin.com/in/nagaraj-yekkala-6150489" rel="noopener">LinkedIn</a>
 </div>
 </footer>
+<script>
+document.querySelectorAll('[data-copy-email]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var email=btn.getAttribute('data-copy-email');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){
+        btn.textContent='Copied!';
+        btn.classList.add('is-copied');
+        setTimeout(function(){btn.textContent='Copy email';btn.classList.remove('is-copied');},1800);
+      });
+    }
+  });
+});
+</script>
 </body>
 </html>
