@@ -35,7 +35,7 @@
 </ul></nav>
 </header>
 <main id="main">
-<section class="page-hero"><div class="eyebrow">All builds</div><h1>Every app and agent, by area.</h1><p>36 builds. Each card opens the live app. Self-built to apply new learning and to optimise my own work.</p><div class="actions"><a class="btn btn-ghost" href="/assets/Nagaraj_Yekkala_Profile.pdf" download>Download profile (PDF)</a></div></section>
+<section class="page-hero"><div class="eyebrow">All builds</div><h1>Every app and agent, by area.</h1><p>36 builds. Each card opens the live app. Self-built to apply new learning and to optimise my own work.</p><div class="hero-chips"><span class="hero-chip"><i aria-hidden="true"></i>36 live apps</span><span class="hero-chip"><i aria-hidden="true"></i>4 focus areas</span><span class="hero-chip"><i aria-hidden="true"></i>Self-built</span></div><div class="actions"><a class="btn btn-ghost" href="/assets/Nagaraj_Yekkala_Profile.pdf" download>Download profile (PDF)</a></div></section>
 <div class="filters-bar">
 <div class="filters" role="group" aria-label="Filter by area">
 <button type="button" data-f="all" aria-pressed="true">All (36)</button>
@@ -44,7 +44,10 @@
 <button type="button" data-f="data" aria-pressed="false">Data Engineering Pipelines (1)</button>
 <button type="button" data-f="education" aria-pressed="false">Education &amp; Learnings (15)</button>
 </div>
+<div class="filters-right">
+<span class="result-count" id="result-count" aria-live="polite">Showing 36 of 36</span>
 <input class="build-search" id="build-search" type="search" placeholder="Search builds (e.g. RAG, audit, quantum)..." aria-label="Search builds">
+</div>
 </div>
 <section class="cat" id="evaluating" data-cat="evaluating"><h2>Evaluating Agents<small>6 builds</small></h2><div class="grid grid-3">
 <a class="card build" href="https://ai-interviewer-psi-eight.vercel.app/" rel="noopener"><span class="n">GenAI Interviewer</span><span class="d">Candidate evaluation engine with a 6-step flow and role presets for 10 roles.</span><span class="u">ai-interviewer-psi-eight.vercel.app ↗</span></a>
@@ -95,7 +98,42 @@
 </main>
 <script>
 (function(){
-  var btns=document.querySelectorAll('.filters button'),cats=document.querySelectorAll('.cat'),search=document.getElementById('build-search'),empty=document.getElementById('no-results');
+  var btns=document.querySelectorAll('.filters button'),cats=document.querySelectorAll('.cat'),search=document.getElementById('build-search'),empty=document.getElementById('no-results'),countEl=document.getElementById('result-count');
+  var labels={evaluating:'Evaluating',auditing:'Auditing',data:'Spotlight · Data',education:'Learning'};
+  var totalAll=document.querySelectorAll('.build').length;
+  // Enhance cards with category pill, live dot, and arrow nudge
+  cats.forEach(function(c){
+    var catKey=c.dataset.cat;
+    var label=labels[catKey]||catKey;
+    c.querySelectorAll('.build').forEach(function(card){
+      var meta=document.createElement('span');
+      meta.className='b-meta';
+      meta.innerHTML='<span class="b-tag">'+label+'</span><span class="b-live"><i aria-hidden="true"></i>Live</span>';
+      var u=card.querySelector('.u');
+      if(u){
+        var rawUrl=u.textContent.replace(/\s*↗\s*$/,'').trim();
+        u.innerHTML='<span>'+rawUrl+'</span><i class="b-arr" aria-hidden="true">↗</i>';
+      }
+      if(catKey==='data'){
+        card.classList.add('has-spot');
+        var body=document.createElement('span');
+        body.className='spot-body';
+        body.appendChild(meta);
+        while(card.firstChild){body.appendChild(card.firstChild);}
+        var img=document.createElement('img');
+        img.className='spot-img';
+        img.src='/assets/galaxy.jpg';
+        img.width=1280;
+        img.height=720;
+        img.loading='lazy';
+        img.alt='Screenshot of AI Platform Galaxy interactive architecture map';
+        card.appendChild(body);
+        card.appendChild(img);
+      }else{
+        card.insertBefore(meta,card.firstChild);
+      }
+    });
+  });
   var activeFilter='all';
   function update(){
     var q=(search?search.value:'').trim().toLowerCase();
@@ -112,6 +150,7 @@
       c.hidden=catShown===0;
       totalShown+=catShown;
     });
+    if(countEl)countEl.textContent='Showing '+totalShown+' of '+totalAll;
     if(empty)empty.hidden=totalShown>0;
   }
   function apply(f){
